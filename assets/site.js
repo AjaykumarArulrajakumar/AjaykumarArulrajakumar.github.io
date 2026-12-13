@@ -35,23 +35,18 @@ if (ovl && mb) {
   addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 }
 
-/* hero video: sound, floating speaker while scrolling */
-const stage = $('.stage'), vid = stage && $('video', stage), snd = $('.snd'), hero = $('.hero');
-if (vid) {
-  let closed = false;
-  const ui = () => snd.classList.toggle('on', !vid.muted);
+/* hero video: play/pause like the reel */
+const vid = $('.stage video'), pp = $('.pp');
+if (vid && pp) {
+  const ui = () => { const p = vid.paused; pp.classList.toggle('paused', p); pp.setAttribute('aria-label', p ? 'Play intro video' : 'Pause intro video'); pp.setAttribute('aria-pressed', String(!p)); };
+  vid.addEventListener('play', ui); vid.addEventListener('pause', ui);
   vid.muted = false;
-  vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }).finally(ui);
-  const unlock = () => { if (vid.muted && !closed) { vid.muted = false; vid.play().catch(() => {}); ui(); } off(); };
+  vid.play().catch(() => { vid.muted = true; vid.play().catch(ui); });
+  const unlock = e => { if (e.target.closest && e.target.closest('.pp')) return; if (vid.muted) { vid.muted = false; if (!vid.paused) vid.play().catch(() => {}); } off(); };
   const off = () => ['pointerdown', 'keydown', 'touchend'].forEach(t => removeEventListener(t, unlock));
-  ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, unlock, { once: true }));
-  snd.addEventListener('click', e => { e.stopPropagation(); vid.muted = !vid.muted; if (!vid.muted) vid.play(); ui(); });
-  $('.cls', stage).addEventListener('click', () => { closed = true; vid.pause(); stage.classList.remove('float'); stage.hidden = true; });
-  new IntersectionObserver(([e]) => {
-    if (closed) return;
-    const inHero = e.intersectionRatio >= 0.35;
-    stage.classList.toggle('float', !inHero);
-  }, { threshold: [0, .35, .6] }).observe(hero);
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, unlock));
+  pp.addEventListener('click', () => { if (vid.paused) { vid.muted = false; vid.play().catch(() => { vid.muted = true; vid.play(); }); } else vid.pause(); off(); });
+  ui();
 }
 
 /* ID card: pendulum swing + flip */
@@ -112,12 +107,11 @@ if (!RM && matchMedia('(hover:hover)').matches) {
     el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.classList.remove('tilting'); });
   });
   /* hero depth parallax */
-  const hs = $('.stage-ph'), gh = $('.ghost');
-  if (hs) addEventListener('pointermove', e => {
+  const gh = $('.ghost');
+  if (gh) addEventListener('pointermove', e => {
     if (scrollY > innerHeight) return;
     const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    hs.style.transform = `perspective(1400px) rotateY(${x * 10}deg) rotateX(${-y * 5}deg)`;
-    if (gh) gh.style.transform = `translate(calc(-50% + ${-x * 40}px), calc(-46% + ${-y * 20}px))`;
+    gh.style.transform = `translate(calc(-50% + ${-x * 50}px), ${-y * 24}px)`;
   }, { passive: true });
 }
 
