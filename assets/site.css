@@ -302,18 +302,20 @@ h2.h.rv{transform:perspective(900px) rotateX(55deg) translateY(30px);transform-o
 h2.h.rv.is-in{transform:none}
 .track{perspective:1400px}
 .ac{transform-style:preserve-3d}
-.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:30px;transform:perspective(900px) rotateX(18deg) translateY(16px);transform-origin:50% 0;transition:opacity .6s,transform .8s var(--ease)}
+.tl{padding-left:0;max-width:980px}
+.tl .sp,.tl .sp2{left:157px}
+.st{display:grid;grid-template-columns:120px 40px minmax(0,1fr);gap:0 18px;align-items:start;padding-bottom:44px;transform:perspective(900px) rotateX(18deg) translateY(16px);transform-origin:50% 0;transition:opacity .6s,transform .8s var(--ease)}
 .st.lit{transform:none}
 .st::before{display:none}
-.sti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);position:relative;z-index:1;transition:.5s var(--ease)}
-.sti svg{width:22px;height:22px}
-.st.lit .sti{background:var(--pri);color:#fff;box-shadow:0 10px 24px -10px rgba(31,94,255,.7)}
-.st.edu.lit .sti{background:linear-gradient(135deg,var(--pri-2),var(--pri-deep))}
-.stc{background:#fff;border-radius:20px;padding:18px 22px;box-shadow:inset 0 0 0 1px var(--line)}
-.st.edu .stc{background:var(--pri-soft);box-shadow:inset 0 0 0 1px rgba(31,94,255,.18)}
-.st.off{display:none}
-.tl{padding-left:0}
-.tl .sp,.tl .sp2{left:21px}
-.st .kd{color:var(--pri)}
-.nextc{margin-left:60px}
+.st .yr{font-weight:700;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.05em;line-height:1;text-align:right;color:var(--faint);transition:color .6s}
+.st.lit .yr{color:var(--ink)}
+.sti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--mute);position:relative;z-index:1;transition:.5s var(--ease)}
+.sti svg{width:18px;height:18px}
+.st.lit .sti{background:var(--pri);color:#fff;box-shadow:0 10px 24px -10px var(--pri)}
+.stc{padding-top:2px}
+.st .kd{font:500 11px "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--pri);margin:0}
+.st h3{margin:6px 0 2px}
+.st ul{max-width:62ch}
+.nextc{margin-left:178px}
+@media (max-width:700px){.st{grid-template-columns:62px 32px minmax(0,1fr);gap:0 10px}.st .yr{font-size:24px}.sti{width:32px;height:32px}.sti svg{width:15px;height:15px}.tl .sp,.tl .sp2{left:87px}.nextc{margin-left:0}}
 html{overflow-x:clip}
