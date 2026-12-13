@@ -75,12 +75,12 @@ if (det) {
   const show = i => {
     const s = EL[i]; $$('.el').forEach(b => b.classList.toggle('sel', +b.dataset.i === i));
     const lg = $('.logo', det); lg.replaceWith(lg.cloneNode(false)); const L = $('.logo', det);
-    if (s.logo) { const im = new Image(); im.src = 'assets/logos/' + s.logo + '.svg'; im.alt = ''; L.append(im); } else { const c = document.createElement('span'); c.className = 'cs'; c.textContent = s.sym; L.append(c); }
+    if (s.logo) { const im = new Image(); im.src = 'assets/logos/' + s.logo + '.svg'; im.alt = ''; L.append(im); } else { L.innerHTML = s.svg; }
     $('h3', det).textContent = s.name; $('.fam', det).textContent = s.fam; $('.desc', det).textContent = s.desc; $('.used span', det).textContent = s.used;
   };
   $$('.el').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); });
-  $$('.chip').forEach(c => c.addEventListener('click', () => {
-    $$('.chip').forEach(o => { o.classList.toggle('on', o === c); o.setAttribute('aria-pressed', o === c); });
+  $$('#skills .chip').forEach(c => c.addEventListener('click', () => {
+    $$('#skills .chip').forEach(o => { o.classList.toggle('on', o === c); o.setAttribute('aria-pressed', o === c); });
     const f = c.dataset.f; $$('.el').forEach(b => b.classList.toggle('dim', f !== 'all' && b.dataset.f !== f));
   }));
   show(0);
@@ -94,6 +94,32 @@ pns.forEach(p => {
   p.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === p) { e.preventDefault(); openP(p); } });
   if (matchMedia('(hover:hover) and (min-width:901px)').matches) p.addEventListener('mouseenter', () => openP(p));
 });
+
+/* journey filter */
+$$('#experience .chip').forEach(c => c.addEventListener('click', () => {
+  $$('#experience .chip').forEach(o => { o.classList.toggle('on', o === c); o.setAttribute('aria-pressed', o === c); });
+  const j = c.dataset.j; $$('.st').forEach(s => s.classList.toggle('off', j !== 'all' && s.dataset.k !== j));
+}));
+
+/* 3D tilt */
+if (!RM && matchMedia('(hover:hover)').matches) {
+  $$('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', (x * 100 + 50) + '%'); el.style.setProperty('--gy', (y * 100 + 50) + '%'); el.classList.add('tilting');
+    });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.classList.remove('tilting'); });
+  });
+  /* hero depth parallax */
+  const hs = $('.stage-ph'), gh = $('.ghost');
+  if (hs) addEventListener('pointermove', e => {
+    if (scrollY > innerHeight) return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    hs.style.transform = `perspective(1400px) rotateY(${x * 10}deg) rotateX(${-y * 5}deg)`;
+    if (gh) gh.style.transform = `translate(calc(-50% + ${-x * 40}px), calc(-46% + ${-y * 20}px))`;
+  }, { passive: true });
+}
 
 /* timeline spine */
 const tl = $('.tl');
@@ -128,7 +154,7 @@ if (pin && track) {
     track.style.transform = `translateX(${-p * travel}px)`; if (bar) bar.style.setProperty('--ap', p);
     const cx = innerWidth / 2; let best = null, bd = 1e9;
     cards.forEach(c => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - cx); if (d < bd) { bd = d; best = c; } });
-    cards.forEach(c => c.classList.toggle('near', c === best));
+    cards.forEach(c => { const b = c.getBoundingClientRect(), d = (b.left + b.width / 2 - cx) / innerWidth; c.classList.toggle('near', c === best); if (!RM) c.style.transform = `translateY(${c === best ? -12 : 0}px) rotateY(${Math.max(-28, Math.min(28, -d * 40)).toFixed(1)}deg) scale(${(1 - Math.min(.12, Math.abs(d) * .15)).toFixed(3)})`; });
   };
   addEventListener('scroll', upd, { passive: true }); upd();
 }
