@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Delivery Deep Dive (ShopNest) · Ajaykumar A</title>
+<meta name="description" content="6.8% of delivered orders arrive late, and the carrier leg is the cause, not the promise. When a seller misses the ship-by date, the order is 3.9 times as likely to arrive late, and an order 8+ days la">
+<meta name="author" content="Ajaykumar Arulrajakumar">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:title" content="E-commerce Delivery Deep Dive (ShopNest) · Ajaykumar A">
+<meta property="og:description" content="6.8% of delivered orders arrive late, and the carrier leg is the cause, not the promise. When a seller misses the ship-by date, the order is 3.9 times as likely to arrive late, and an order 8+ days la">
+<meta property="og:image" content="https://ajaykumararulrajakumar.github.io/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0d0d'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="prog"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html" aria-label="Ajaykumar Arulrajakumar, home"><span class="mark">AA</span><span class="bname">Ajaykumar Arulrajakumar</span></a>
+  <nav class="links" aria-label="Sections"><span class="ind" aria-hidden="true"></span><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#achievements">Achievements</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="ovl">Menu</button>
+</div></header>
+<div class="ovl" id="ovl" role="dialog" aria-label="Menu"><button class="x">Close</button><a href="../index.html#about" style="--i:0"><small>01</small>About</a><a href="../index.html#skills" style="--i:1"><small>02</small>Skills</a><a href="../index.html#work" style="--i:2"><small>03</small>Work</a><a href="../index.html#experience" style="--i:3"><small>04</small>Experience</a><a href="../index.html#achievements" style="--i:4"><small>05</small>Achievements</a><a href="../index.html#contact" style="--i:5"><small>06</small>Contact</a></div>
+<main id="top">
+<section class="ph-hero"><div class="wrap">
+  <a class="crumb" href="../index.html#work">← All work</a>
+  <p class="tag" style="margin-top:22px">01 · E-commerce · Real data</p>
+  <h1>E-commerce Delivery Deep Dive (ShopNest)</h1>
+  <p class="lede" style="font-size:clamp(17px,1.5vw,21px)">6.8% of delivered orders arrive late, and the carrier leg is the cause, not the promise. When a seller misses the ship-by date, the order is <b>3.9 times as likely to arrive late</b>, and an order 8+ days late drops the average review from 4.28 to 1.69 stars.</p>
+  <div class="kpis"><div class="card kpi rv" style="--i:0"><p class="v">6.8% (6,533 of 96,455)</p><p class="l">Late rate, delivered orders</p></div><div class="card kpi rv" style="--i:1"><p class="v">27.9 vs 8.0 days</p><p class="l">Carrier transit, late vs on time</p></div><div class="card kpi rv" style="--i:2"><p class="v">20.8% vs 5.4% (3.9x, p &lt; 0.001)</p><p class="l">Late when seller missed ship-by date</p></div><div class="card kpi rv" style="--i:3"><p class="v">4.5% vs 8.0% late</p><p class="l">Same state vs interstate</p></div></div>
+</div></section>
+<div class="wrap">
+  <section class="blk"><div class="two">
+    <div><span class="tag">01 · The question</span><h2>Why it <span class="it">matters.</span></h2><p class="lede">This extends my ShopNest Power BI capstone. The dashboard showed <b>where</b> delays happen; this deep dive explains <b>why</b>, and reconciles the dashboard's 7,827 delayed orders to 6,535 truly late plus 1,292 delivered on the promised day after midnight.</p></div>
+    <div><span class="tag">02 · Original data</span><h2>What it <span class="it">ran on.</span></h2><p class="lede">96,455 delivered orders across nine real Olist (Brazil) marketplace tables, 2016 to 2018.</p><p class="lede" style="margin-top:12px"><b>Source:</b> <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0)</a></p></div>
+  </div></section>
+  <section class="blk"><span class="tag">03 · Walkthrough</span><h2>How I got <span class="it">there.</span></h2><div class="pipe"><span>Raw CSVs</span><i>→</i><span>Load in DuckDB</span><i>→</i><span>Clean model table</span><i>→</i><span>SQL queries</span><i>→</i><span>Python stats</span><i>→</i><span>Charts and recommendation</span></div><ol class="steps"><li>Parsed timestamps; one review and one main seller per order</li><li>Seller-to-customer distance with the Haversine formula</li><li>Split each order into approval, seller handling and carrier transit</li><li>Late rate by month, route, distance, state and seller (13 SQL queries)</li><li>Chi-square and Mann-Whitney tests; seller scorecard with NTILE</li><li>Three promise-date rules learned on 2017, tested on held-out 2018 orders</li></ol></section>
+  <section class="blk"><span class="tag">04 · Findings</span><h2>What the data <span class="it">says.</span></h2><table class="ftab"><tbody><tr><th scope='row'>Late rate, delivered orders</th><td>6.8% (6,533 of 96,455)</td></tr><tr><th scope='row'>Carrier transit, late vs on time</th><td>27.9 vs 8.0 days</td></tr><tr><th scope='row'>Late when seller missed ship-by date</th><td>20.8% vs 5.4% (3.9x, p &lt; 0.001)</td></tr><tr><th scope='row'>Same state vs interstate</th><td>4.5% vs 8.0% late</td></tr><tr><th scope='row'>Biggest problem route</th><td>São Paulo → Rio: 17.6% of all late orders</td></tr><tr><th scope='row'>Review score, on time vs 8+ days late</th><td>4.28 vs 1.69 stars</td></tr><tr><th scope='row'>Promise rule (P95 + peak buffer), 2018 test</th><td>Late 7.7% → 3.9%, promise 22.8 → 28.0 days</td></tr></tbody></table></section>
+  <section class="blk"><span class="tag">05 · Charts</span><h2>The evidence, <span class="it">plotted.</span></h2><div class="charts"><figure class="rv"><img src="../assets/charts/sn_stage.webp" alt="Where the time goes: late orders lose it with the carrier" loading="lazy"><figcaption>Where the time goes: late orders lose it with the carrier</figcaption></figure><figure class="rv"><img src="../assets/charts/sn_reviews.webp" alt="Each extra day late costs review stars" loading="lazy"><figcaption>Each extra day late costs review stars</figcaption></figure><figure class="rv"><img src="../assets/charts/sn_month.webp" alt="Late rate by month: Nov to Mar spikes" loading="lazy"><figcaption>Late rate by month: Nov to Mar spikes</figcaption></figure><figure class="rv"><img src="../assets/charts/sn_dist.webp" alt="Late rate rises with distance" loading="lazy"><figcaption>Late rate rises with distance</figcaption></figure></div></section>
+  <section class="blk"><span class="tag">06 · Code</span><h2>The SQL and <span class="it">Python.</span></h2>
+    <div class="cv"><div class="tabs" role="group" aria-label="Files"><button data-f="../assets/code/shopnest/shopnest_delivery_deep_dive.sql">shopnest_delivery_deep_dive.sql</button><button data-f="../assets/code/shopnest/shopnest_stats_charts.py">shopnest_stats_charts.py</button><button data-f="../assets/code/shopnest/shopnest_delivery_deep_dive_results.txt">shopnest_delivery_deep_dive_results.txt</button><button class="cp">Copy</button></div><pre tabindex="0" aria-label="Code"></pre></div>
+    <p class="lede" style="margin-top:14px">All files: <a href="https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio/tree/main/01-shopnest-delivery-deep-dive">GitHub repository</a>.</p></section>
+  <section class="blk"><div class="two">
+    <div><span class="tag">07 · Recommendation</span><h2>What I'd <span class="it">do.</span></h2><ol class="recs lede"><li>Fix São Paulo → Rio first: one route holds 17.6% of late orders. Review the carrier contract or add a second carrier.</li><li>Enforce the seller ship-by date; put the 21 worst sellers on an improvement plan.</li><li>Add carrier capacity and longer promises for November to March.</li><li>Quote longer promises on purpose for North and Northeast states: a late order costs up to 2.6 stars, an early one costs nothing.</li></ol></div>
+    <div><div class="cav"><b>What the data can't say</b>Promises are already generous on average (12.6 days actual vs 23.7 promised), so shortening them raises lateness. Cutting lateness through promises alone means quoting about 5 more days; the real fix is operational.</div><div class="pills" style="margin-top:18px"><span class="pill">DuckDB SQL (PostgreSQL syntax)</span><span class="pill">Haversine in SQL</span><span class="pill">Python: pandas, SciPy</span><span class="pill">Chi-square, Mann-Whitney</span><span class="pill">Out-of-time validation</span><span class="pill">Power BI capstone</span></div></div>
+  </div></section>
+  <section class="blk nextp"><a class="btn s" href="food-delivery.html">← Food delivery</a><a class="btn p" href="ai-review-triage.html">AI review triage →</a></section>
+</div>
+</main><footer><div class="wrap"><span>© 2026 Ajaykumar Arulrajakumar</span><a href="#top">Back to top ↑</a><span>Hand-built in HTML, CSS and JavaScript · Hosted on GitHub Pages</span></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>

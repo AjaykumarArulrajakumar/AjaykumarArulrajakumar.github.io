@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Delivery: The On-Time Promise · Ajaykumar A</title>
+<meta name="description" content="Riders rated below 4.5 take 35.0 minutes vs 24.4 for everyone else (Welch t-test p &lt; 0.001, Cohen&#x27;s d = 1.33). In store-level data, the 30-minute promise breaks on distance and dispatch: 83% of 4 to 6">
+<meta name="author" content="Ajaykumar Arulrajakumar">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:title" content="Food Delivery: The On-Time Promise · Ajaykumar A">
+<meta property="og:description" content="Riders rated below 4.5 take 35.0 minutes vs 24.4 for everyone else (Welch t-test p &lt; 0.001, Cohen&#x27;s d = 1.33). In store-level data, the 30-minute promise breaks on distance and dispatch: 83% of 4 to 6">
+<meta property="og:image" content="https://ajaykumararulrajakumar.github.io/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0d0d'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="prog"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html" aria-label="Ajaykumar Arulrajakumar, home"><span class="mark">AA</span><span class="bname">Ajaykumar Arulrajakumar</span></a>
+  <nav class="links" aria-label="Sections"><span class="ind" aria-hidden="true"></span><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#achievements">Achievements</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="ovl">Menu</button>
+</div></header>
+<div class="ovl" id="ovl" role="dialog" aria-label="Menu"><button class="x">Close</button><a href="../index.html#about" style="--i:0"><small>01</small>About</a><a href="../index.html#skills" style="--i:1"><small>02</small>Skills</a><a href="../index.html#work" style="--i:2"><small>03</small>Work</a><a href="../index.html#experience" style="--i:3"><small>04</small>Experience</a><a href="../index.html#achievements" style="--i:4"><small>05</small>Achievements</a><a href="../index.html#contact" style="--i:5"><small>06</small>Contact</a></div>
+<main id="top">
+<section class="ph-hero"><div class="wrap">
+  <a class="crumb" href="../index.html#work">← All work</a>
+  <p class="tag" style="margin-top:22px">07 · Food &amp; Q-commerce · Real data + synthetic store data</p>
+  <h1>Food Delivery: The On-Time Promise</h1>
+  <p class="lede" style="font-size:clamp(17px,1.5vw,21px)">Riders rated below 4.5 take <b>35.0 minutes vs 24.4</b> for everyone else (Welch t-test p < 0.001, Cohen's d = 1.33). In store-level data, the 30-minute promise breaks on distance and dispatch: 83% of 4 to 6 km orders arrive late, and dispatch wait triples at peak hours.</p>
+  <div class="kpis"><div class="card kpi rv" style="--i:0"><p class="v">35.0 vs 24.4 min</p><p class="l">Riders below 4.5 vs 4.5+</p></div><div class="card kpi rv" style="--i:1"><p class="v">22.1 vs 29.9 min</p><p class="l">Under 5 km vs 10 to 15 km</p></div><div class="card kpi rv" style="--i:2"><p class="v">27.6 vs 24.5 min</p><p class="l">Motorcycle vs scooter</p></div><div class="card kpi rv" style="--i:3"><p class="v">25% vs 83%</p><p class="l">Late rate under 2 km vs 4 to 6 km (synthetic)</p></div></div>
+</div></section>
+<div class="wrap">
+  <section class="blk"><div class="two">
+    <div><span class="tag">01 · The question</span><h2>Why it <span class="it">matters.</span></h2><p class="lede">Food and quick-commerce delivery now compete on minutes, and every late order costs a refund or a customer. This is the Domino's chapter, in data: which stage, distance and rider factors break the promise.</p></div>
+    <div><span class="tag">02 · Original data</span><h2>What it <span class="it">ran on.</span></h2><p class="lede">45,593 real Indian food delivery orders with rider details and coordinates, plus 30,000 synthetic store orders with time split by stage.</p><p class="lede" style="margin-top:12px"><b>Source:</b> Public Kaggle food-delivery dataset (45,593 Indian orders)</p></div>
+  </div></section>
+  <section class="blk"><span class="tag">03 · Walkthrough</span><h2>How I got <span class="it">there.</span></h2><div class="pipe"><span>Raw CSVs</span><i>→</i><span>Load in DuckDB</span><i>→</i><span>Clean model table</span><i>→</i><span>SQL queries</span><i>→</i><span>Python stats</span><i>→</i><span>Charts and recommendation</span></div><ol class="steps"><li>Haversine distance from raw coordinates, written in SQL</li><li>Removed 431 orders over 30 km as coordinate errors</li><li>Delivery time by distance, rider rating, age and vehicle</li><li>Welch t-test and effect size on the rating gap</li><li>Stage split: prep, dispatch wait and road time</li><li>Late rate by hour, weekday, distance band and weather</li></ol></section>
+  <section class="blk"><span class="tag">04 · Findings</span><h2>What the data <span class="it">says.</span></h2><table class="ftab"><tbody><tr><th scope='row'>Riders below 4.5 vs 4.5+</th><td>35.0 vs 24.4 min</td></tr><tr><th scope='row'>Under 5 km vs 10 to 15 km</th><td>22.1 vs 29.9 min</td></tr><tr><th scope='row'>Motorcycle vs scooter</th><td>27.6 vs 24.5 min</td></tr><tr><th scope='row'>Late rate under 2 km vs 4 to 6 km (synthetic)</th><td>25% vs 83%</td></tr><tr><th scope='row'>Dispatch wait, peak vs off-peak (synthetic)</th><td>8.4 vs 3.7 min</td></tr><tr><th scope='row'>Road time per km, clear vs heavy rain (synthetic)</th><td>3.12 vs 5.52 min</td></tr></tbody></table></section>
+  <section class="blk"><span class="tag">05 · Charts</span><h2>The evidence, <span class="it">plotted.</span></h2><div class="charts"><figure class="rv"><img src="../assets/charts/p1_dist.webp" alt="The promise breaks beyond about 4 km" loading="lazy"><figcaption>The promise breaks beyond about 4 km</figcaption></figure><figure class="rv"><img src="../assets/charts/p1_stage.webp" alt="Late orders lose time on the road and waiting for dispatch" loading="lazy"><figcaption>Late orders lose time on the road and waiting for dispatch</figcaption></figure></div></section>
+  <section class="blk"><span class="tag">06 · Code</span><h2>The SQL and <span class="it">Python.</span></h2>
+    <div class="cv"><div class="tabs" role="group" aria-label="Files"><button data-f="../assets/code/food-delivery/p1_food_delivery.sql">p1_food_delivery.sql</button><button data-f="../assets/code/food-delivery/p1_stats_charts.py">p1_stats_charts.py</button><button data-f="../assets/code/food-delivery/p1_food_delivery_results.txt">p1_food_delivery_results.txt</button><button class="cp">Copy</button></div><pre tabindex="0" aria-label="Code"></pre></div>
+    <p class="lede" style="margin-top:14px">All files: <a href="https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio/tree/main/03-case-studies">GitHub repository</a>.</p></section>
+  <section class="blk"><div class="two">
+    <div><span class="tag">07 · Recommendation</span><h2>What I'd <span class="it">do.</span></h2><ol class="recs lede"><li>Cap the promised radius at about 4 km at peak, or quote a longer time beyond it.</li><li>Add rider capacity for 1pm and 7 to 9pm, when dispatch wait triples.</li><li>Switch to a weather-adjusted promise when it rains.</li><li>Test coaching for riders rated below 4.5, then measure whether times improve.</li></ol></div>
+    <div><div class="cav"><b>What the data can't say</b>The rating gap is correlation, not proof of cause: slow deliveries may earn low ratings. The synthetic store file runs slow (68% late), so its store ranking is not used.</div><div class="pills" style="margin-top:18px"><span class="pill">Geospatial feature engineering</span><span class="pill">Hypothesis testing</span><span class="pill">Funnel decomposition</span><span class="pill">Python (pandas, SciPy)</span><span class="pill">Unit-economics recommendation</span></div></div>
+  </div></section>
+  <section class="blk nextp"><a class="btn s" href="supplier-scorecard.html">← Supplier scorecard</a><a class="btn p" href="shopnest.html">ShopNest delivery →</a></section>
+</div>
+</main><footer><div class="wrap"><span>© 2026 Ajaykumar Arulrajakumar</span><a href="#top">Back to top ↑</a><span>Hand-built in HTML, CSS and JavaScript · Hosted on GitHub Pages</span></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>

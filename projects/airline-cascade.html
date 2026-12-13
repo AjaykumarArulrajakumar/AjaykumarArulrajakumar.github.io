@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline Delay Cascade &amp; Schedule Resilience · Ajaykumar A</title>
+<meta name="description" content="Delays compound through the day: flights leaving 15+ minutes late rise from 6.3% at 5am to 37.8% at 9pm. When an aircraft&#x27;s previous flight lands 60+ minutes late, 85.3% of its next departures are lat">
+<meta name="author" content="Ajaykumar Arulrajakumar">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:title" content="Airline Delay Cascade &amp; Schedule Resilience · Ajaykumar A">
+<meta property="og:description" content="Delays compound through the day: flights leaving 15+ minutes late rise from 6.3% at 5am to 37.8% at 9pm. When an aircraft&#x27;s previous flight lands 60+ minutes late, 85.3% of its next departures are lat">
+<meta property="og:image" content="https://ajaykumararulrajakumar.github.io/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0d0d'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="prog"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html" aria-label="Ajaykumar Arulrajakumar, home"><span class="mark">AA</span><span class="bname">Ajaykumar Arulrajakumar</span></a>
+  <nav class="links" aria-label="Sections"><span class="ind" aria-hidden="true"></span><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#achievements">Achievements</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="ovl">Menu</button>
+</div></header>
+<div class="ovl" id="ovl" role="dialog" aria-label="Menu"><button class="x">Close</button><a href="../index.html#about" style="--i:0"><small>01</small>About</a><a href="../index.html#skills" style="--i:1"><small>02</small>Skills</a><a href="../index.html#work" style="--i:2"><small>03</small>Work</a><a href="../index.html#experience" style="--i:3"><small>04</small>Experience</a><a href="../index.html#achievements" style="--i:4"><small>05</small>Achievements</a><a href="../index.html#contact" style="--i:5"><small>06</small>Contact</a></div>
+<main id="top">
+<section class="ph-hero"><div class="wrap">
+  <a class="crumb" href="../index.html#work">← All work</a>
+  <p class="tag" style="margin-top:22px">04 · Aviation · Real data</p>
+  <h1>Airline Delay Cascade &amp; Schedule Resilience</h1>
+  <p class="lede" style="font-size:clamp(17px,1.5vw,21px)">Delays compound through the day: flights leaving 15+ minutes late rise from <b>6.3% at 5am to 37.8% at 9pm</b>. When an aircraft's previous flight lands 60+ minutes late, 85.3% of its next departures are late too, and each inbound minute adds 0.53 minutes downstream.</p>
+  <div class="kpis"><div class="card kpi rv" style="--i:0"><p class="v">6.3% vs 37.8%</p><p class="l">Delayed 15+ min, 5am vs 9pm</p></div><div class="card kpi rv" style="--i:1"><p class="v">10.5 vs 24.3 min</p><p class="l">Avg delay, leg 1 vs leg 3</p></div><div class="card kpi rv" style="--i:2"><p class="v">85.3%</p><p class="l">Next flight late after a 60+ min late inbound</p></div><div class="card kpi rv" style="--i:3"><p class="v">0.53 min per inbound minute</p><p class="l">Propagation, controlled for hour</p></div></div>
+</div></section>
+<div class="wrap">
+  <section class="blk"><div class="two">
+    <div><span class="tag">01 · The question</span><h2>Why it <span class="it">matters.</span></h2><p class="lede">Air-traffic-control capacity is aviation's binding constraint, and crew costs rise 5 to 7% a year, so schedule padding must be surgical, not blanket. This is the IndiGo airport-ops chapter, in data.</p></div>
+    <div><span class="tag">02 · Original data</span><h2>What it <span class="it">ran on.</span></h2><p class="lede">336,776 real flights departing New York (EWR, JFK, LGA) in 2013, US Bureau of Transportation Statistics.</p><p class="lede" style="margin-top:12px"><b>Source:</b> <a href="https://github.com/tidyverse/nycflights13">US BTS on-time data, New York airports 2013 (nycflights13)</a></p></div>
+  </div></section>
+  <section class="blk"><span class="tag">03 · Walkthrough</span><h2>How I got <span class="it">there.</span></h2><div class="pipe"><span>Raw CSVs</span><i>→</i><span>Load in DuckDB</span><i>→</i><span>Clean model table</span><i>→</i><span>SQL queries</span><i>→</i><span>Python stats</span><i>→</i><span>Charts and recommendation</span></div><ol class="steps"><li>Profiled and excluded 8,255 cancelled and 2,512 untracked flights</li><li>Cascade curve: delay rate by scheduled hour</li><li>ROW_NUMBER over aircraft and date to number each leg</li><li>LAG in a two-CTE query to pair each leg with the previous arrival</li><li>90th-percentile route reliability instead of averages</li><li>Regression of departure delay on inbound delay, controlling for hour</li></ol></section>
+  <section class="blk"><span class="tag">04 · Findings</span><h2>What the data <span class="it">says.</span></h2><table class="ftab"><tbody><tr><th scope='row'>Delayed 15+ min, 5am vs 9pm</th><td>6.3% vs 37.8%</td></tr><tr><th scope='row'>Avg delay, leg 1 vs leg 3</th><td>10.5 vs 24.3 min</td></tr><tr><th scope='row'>Next flight late after a 60+ min late inbound</th><td>85.3%</td></tr><tr><th scope='row'>Propagation, controlled for hour</th><td>0.53 min per inbound minute</td></tr><tr><th scope='row'>Worst airport</th><td>Newark: 25.3% late</td></tr><tr><th scope='row'>Least reliable route</th><td>EWR → Richmond, P90 delay 96.5 min</td></tr><tr><th scope='row'>Peak months</th><td>July and June, double the autumn delay</td></tr></tbody></table></section>
+  <section class="blk"><span class="tag">05 · Charts</span><h2>The evidence, <span class="it">plotted.</span></h2><div class="charts"><figure class="rv"><img src="../assets/charts/p2_hour.webp" alt="Delays build through the day" loading="lazy"><figcaption>Delays build through the day</figcaption></figure><figure class="rv"><img src="../assets/charts/p2_prop.webp" alt="A late inbound aircraft drags the next departure" loading="lazy"><figcaption>A late inbound aircraft drags the next departure</figcaption></figure></div></section>
+  <section class="blk"><span class="tag">06 · Code</span><h2>The SQL and <span class="it">Python.</span></h2>
+    <div class="cv"><div class="tabs" role="group" aria-label="Files"><button data-f="../assets/code/airline-cascade/p2_airline_cascade.sql">p2_airline_cascade.sql</button><button data-f="../assets/code/airline-cascade/p2_stats_charts.py">p2_stats_charts.py</button><button data-f="../assets/code/airline-cascade/p2_airline_cascade_results.txt">p2_airline_cascade_results.txt</button><button class="cp">Copy</button></div><pre tabindex="0" aria-label="Code"></pre></div>
+    <p class="lede" style="margin-top:14px">All files: <a href="https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio/tree/main/03-case-studies">GitHub repository</a>.</p></section>
+  <section class="blk"><div class="two">
+    <div><span class="tag">07 · Recommendation</span><h2>What I'd <span class="it">do.</span></h2><ol class="recs lede"><li>Protect the first wave: every minute saved on an inbound leg saves about half a minute downstream.</li><li>Add buffer to afternoon and evening departures at Newark and on the worst P90 routes, not across the board.</li><li>Plan June, July and December with spare aircraft and crew.</li></ol></div>
+    <div><div class="cav"><b>What the data can't say</b>The file holds New York departures only, so the return leg into New York is missing. The cascade pattern holds; the national BTS file would allow complete rotations.</div><div class="pills" style="margin-top:18px"><span class="pill">Window functions: LAG, ROW_NUMBER</span><span class="pill">Big-table SQL (336k rows)</span><span class="pill">Percentile analysis</span><span class="pill">Regression with controls</span></div></div>
+  </div></section>
+  <section class="blk nextp"><a class="btn s" href="payments-churn.html">← Payment churn</a><a class="btn p" href="retail-inventory.html">Retail inventory →</a></section>
+</div>
+</main><footer><div class="wrap"><span>© 2026 Ajaykumar Arulrajakumar</span><a href="#top">Back to top ↑</a><span>Hand-built in HTML, CSS and JavaScript · Hosted on GitHub Pages</span></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>
