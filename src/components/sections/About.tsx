@@ -87,7 +87,7 @@ export default function About() {
                 {[
                   ["Location", profile.city],
                   ["Education", "MSc Logistics, Materials and Supply Chain Management, Nottingham Trent University"],
-                  ["Most recent", "Customer Solutions Specialist, Quality and Insights, PayPal (Jul 2024 to Jul 2026)"],
+                  ["Most recent", "Customer Solutions Specialist, PayPal (Jul 2024 to Jul 2026)"],
                   ["Languages", "English, Hindi, Tamil, Kannada, Tulu"],
                 ].map(([k, v]) => (
                   <div key={k}>
@@ -119,6 +119,16 @@ export default function About() {
                               {docs.length > 1 ? `View ${d.label.replace(/ certificate$/i, "").toLowerCase()}` : "View"}
                             </button>
                           ))}
+                          {docs.length === 0 && "link" in c && c.link ? (
+                            <a
+                              href={c.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[13px] font-semibold text-teal underline-offset-4 hover:underline"
+                            >
+                              View
+                            </a>
+                          ) : null}
                         </span>
                       </li>
                     );

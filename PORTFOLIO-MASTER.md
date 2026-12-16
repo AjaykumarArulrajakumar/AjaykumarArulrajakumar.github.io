@@ -65,9 +65,9 @@ Projects (8), with the data label that must stay with each:
 
 Dropped everywhere: supplier scorecard.
 
-Certifications (7): SkilloVilla Certified Data Analyst, Data Analytics and Generative AI (Platinum, Dec 2026); Python Fundamentals (Sep 2026); Data Visualization in Power BI (Aug 2026); Structured Problem Solving and Case Studies (Aug 2026); SQL Beginner to Advanced (Jul 2026); Excel Beginner to Advanced (Jun 2026); CMI Level 7 Diploma in Strategic Management and Leadership Practice (Chartered Management Institute, Ofqual 603/4837/9, Jun 2023). The SkilloVilla GenAI modules (prompting, AI media, AI analytics, n8n, APIs, agents, MCP) are skills under the Platinum certificate, not separate certificates.
+Certifications (10): SkilloVilla Certified Data Analyst, Data Analytics and Generative AI (Platinum, Dec 2026); Python Fundamentals (Sep 2026); Data Visualization in Power BI (Aug 2026); Structured Problem Solving and Case Studies (Aug 2026); SQL Beginner to Advanced (Jul 2026); Excel Beginner to Advanced (Jun 2026); CMI Level 7 Diploma in Strategic Management and Leadership Practice (Chartered Management Institute, Ofqual 603/4837/9, Jun 2023); Become a Data Analyst (LinkedIn Learning, Jun 2022); Master Microsoft Excel (LinkedIn Learning, May 2022, credential AUPFTe1U7xL4MxvSKz_W18R_L01E); The Fresh Connection: Value Chain Management business simulation (Feb 2022, credential WN75NSG7HMBUCCBU). Certificates without an image use a `link` field, and their View button opens that credential page. The SkilloVilla GenAI modules (prompting, AI media, AI analytics, n8n, APIs, agents, MCP) are skills under the Platinum certificate, not separate certificates.
 
-Work dates: PayPal Jul 2024 to Jul 2026 (ended). Domino's UK Dec 2022 to Jan 2023. IndiGo (aviation operations). MSc Supply Chain Management.
+Work: PayPal, Customer Solutions Specialist (title only, not "Quality and Insights"), Jul 2024 to Jul 2026 (ended). Domino's UK, Store Manager, full-time, Dec 2022 to Jan 2023. IndiGo (aviation operations). MSc Supply Chain Management.
 
 ## 4. Rules (apply to site, resume and LinkedIn)
 

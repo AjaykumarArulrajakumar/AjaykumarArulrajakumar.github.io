@@ -79,12 +79,12 @@ export const metrics = [
   "icon": "briefcase"
  },
  {
-  "display": "7",
-  "to": 7,
+  "display": "10",
+  "to": 10,
   "suffix": "",
   "label": "certifications earned",
   "caption": "Including Certified Data Analyst, Platinum",
-  "detail": "Six SkilloVilla, one CMI Level 7",
+  "detail": "Six SkilloVilla, CMI Level 7, two LinkedIn Learning, The Fresh Connection",
   "mark": "SV",
   "category": "Certification",
   "icon": "badge"
@@ -410,7 +410,7 @@ export const experience = [
   "when": "Dec 2022 - Jan 2023",
   "endYear": "2023",
   "title": "Store Manager, Operations and P&L",
-  "place": "Domino's, Nottingham, UK",
+  "place": "Domino's, Nottingham, UK | Full-time",
   "details": [
    "Owned the store P&L for a 10 to 15 person team, tracking sales, labour cost % and order-level service times against daily targets.",
    "Analysed order-flow data to isolate friction costing minutes per order, redesigning the workflow to cut delivery times."
@@ -428,7 +428,7 @@ export const experience = [
  {
   "when": "Jul 2024 - Jul 2026",
   "endYear": "2026",
-  "title": "Customer Solutions Specialist, Quality and Insights",
+  "title": "Customer Solutions Specialist",
   "place": "PayPal, Bengaluru",
   "details": [
    "Analysed escalation and feedback data from social channels across AMER, EMEA and APAC, delivering recurring insight reports to senior leadership.",
@@ -512,6 +512,32 @@ export const certifications = [
    {"label": "Diploma certificate", "file": "/certs/cmi-level7-diploma.webp", "thumb": "/certs/cmi-level7-diploma-thumb.webp"},
    {"label": "Unit certificate", "file": "/certs/cmi-level7-units.webp", "thumb": "/certs/cmi-level7-units-thumb.webp"}
   ]
+ },
+ {
+  "name": "Become a Data Analyst",
+  "issuer": "LinkedIn Learning",
+  "date": "Jun 2022",
+  "verify": null,
+  "link": "https://www.linkedin.com/learning/certificates/25f330fad7b903165344e091f77aff0707bbd06df66693bacee565ef189eb9f5",
+  "docs": []
+ },
+ {
+  "name": "Master Microsoft Excel",
+  "issuer": "LinkedIn Learning",
+  "date": "May 2022",
+  "verify": null,
+  "credentialId": "AUPFTe1U7xL4MxvSKz_W18R_L01E",
+  "link": "https://www.linkedin.com/learning/certificates/ea18d6adf427c28e623cd5bdd346589cd1621008d02cafd4377d6ec7e2489add",
+  "docs": []
+ },
+ {
+  "name": "The Fresh Connection: Value Chain Management business simulation",
+  "issuer": "The Fresh Connection",
+  "date": "Feb 2022",
+  "verify": null,
+  "credentialId": "WN75NSG7HMBUCCBU",
+  "link": "https://game.thefreshconnection.eu/certificate/WN75NSG7HMBUCCBU",
+  "docs": []
  }
 ];
 
@@ -620,7 +646,7 @@ const allProjects = [
   "dataLabel": "Real data",
   "synthetic": false,
   "signature": "Guardrailed GenAI pipeline",
-  "problem": "Mirrors my quality and insights role at PayPal: reading customer feedback at scale and getting it to the team that can fix it, with guardrails a risk team would sign off on.",
+  "problem": "Mirrors my customer solutions work at PayPal: reading customer feedback at scale and getting it to the team that can fix it, with guardrails a risk team would sign off on.",
   "result": "A scheduled GenAI pipeline that triages <b>99,173 real customer reviews</b> (42,825 with text) by topic, sentiment and urgency, routes each to one of six teams, and writes a weekly digest. Every answer is scored against facts the model never sees: the customer's own stars and the order's real delivery record.",
   "dataset": {
    "note": "ShopNest (Olist) reviews joined to each order's delivery record. Python, LLM API with JSON Schema, pytest, GitHub Actions.",
