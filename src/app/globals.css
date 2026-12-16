@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* Design system: cream / navy / teal / champagne gold / charcoal */
+@theme {
+  --color-cream: #f5f1e8;
+  --color-cream-2: #ece6d8;
+  --color-navy: #172b46;
+  --color-navy-2: #21395b;
+  --color-navy-deep: #0f1d31;
+  --color-teal: #397f78;
+  --color-teal-2: #5fa39b;
+  --color-gold: #d6c6a5;
+  --color-gold-deep: #9c7f45;
+  --color-charcoal: #252b33;
+  --color-mute: #4a5058;
+  --color-line: rgb(23 43 70 / 0.12);
+
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --gutter: clamp(20px, 4.5vw, 72px);
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-navy);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-teal);
+  color: var(--color-cream);
+}
+a,
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Layering: each section paints its background on a ::before (no stacking
+ * context), the shared WebGL canvas sits above that at z-index 1, and the
+ * section's content sits above the canvas at z-index 2. So 3D floats over
+ * both cream and navy sections while text stays on top.
+ */
+.sec {
+  position: relative;
+}
+.sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--sec-bg, transparent);
+  pointer-events: none;
+}
+.sec > .content {
+  position: relative;
+  z-index: 2;
+}
+.sec.dark {
+  --sec-bg: var(--color-navy);
+  color: var(--color-cream);
+}
+.sec.cream2 {
+  --sec-bg: var(--color-cream-2);
+}
+
+@layer components {
+  .legible { text-shadow: 0 0 6px rgb(245 241 232 / 0.7); }
+
+.serif-it {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.glass {
+  /* solid enough to read without backdrop-filter, which can flash black over the WebGL layer */
+  background: rgb(245 241 232 / 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgb(23 43 70 / 0.08),
+    0 18px 40px -32px rgb(23 43 70 / 0.25);
+}
+.dark .glass,
+.glass-dark {
+  background: rgb(33 57 91 / 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgb(214 198 165 / 0.16),
+    0 24px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  transition:
+    transform 0.5s var(--ease-premium),
+    box-shadow 0.5s var(--ease-premium),
+    background 0.3s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: var(--color-teal);
+  color: #fff;
+  box-shadow: 0 14px 30px -16px var(--color-teal);
+}
+.btn-navy {
+  background: var(--color-navy);
+  color: var(--color-cream);
+}
+.btn-ghost {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  background: rgb(255 253 248 / 0.85);
+}
+.dark .btn-ghost {
+  box-shadow: inset 0 0 0 1px rgb(214 198 165 / 0.35);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--color-cream);
+}
+
+}
+
+/* custom cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-teal);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  box-shadow: inset 0 0 0 1.5px var(--color-teal);
+  transition:
+    width 0.35s var(--ease-premium),
+    height 0.35s var(--ease-premium),
+    background 0.35s;
+}
+.cursor-ring.hot {
+  width: 64px;
+  height: 64px;
+  background: rgb(57 127 120 / 0.12);
+}
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* code viewer */
+.code pre {
+  counter-reset: ln;
+}
+.code pre span {
+  display: block;
+  padding: 0 18px 0 56px;
+  position: relative;
+  white-space: pre;
+}
+.code pre span::before {
+  counter-increment: ln;
+  content: counter(ln);
+  position: absolute;
+  left: 0;
+  width: 40px;
+  text-align: right;
+  color: #6f7a8c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Metric cards: layered 3D face, light sheen on hover, raised icon tile */
+.metric-face {
+  background: linear-gradient(155deg, rgb(41 70 110 / 0.95), rgb(25 46 75 / 0.95));
+  box-shadow:
+    inset 0 0 0 1px rgb(214 198 165 / 0.18),
+    0 30px 60px -28px rgb(0 0 0 / 0.65);
+  transition: box-shadow 0.6s ease;
+}
+.metric-card:hover .metric-face {
+  box-shadow:
+    inset 0 0 0 1px rgb(214 198 165 / 0.45),
+    0 40px 80px -30px rgb(0 0 0 / 0.75),
+    0 0 40px -10px rgb(57 127 120 / 0.45);
+}
+.metric-sheen {
+  background: linear-gradient(115deg, transparent 30%, rgb(245 241 232 / 0.12) 48%, transparent 62%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 1.1s ease;
+  pointer-events: none;
+}
+.metric-card:hover .metric-sheen {
+  background-position: -40% 0;
+}
+.metric-icon {
+  color: #172b46;
+  background: linear-gradient(145deg, #efe4cc, #c9b48b);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -3px 0 rgb(23 43 70 / 0.18),
+    0 10px 18px -8px rgb(0 0 0 / 0.6);
+}
+
+/* Hero name line: same light pill as the "Let's talk" button, a little more opaque so the scene behind never fights the text */
+.hero-chip {
+  color: var(--color-navy, #172b46);
+  background: rgb(255 253 248 / 0.9);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 10px 24px -18px rgb(23 43 70 / 0.35);
+}
