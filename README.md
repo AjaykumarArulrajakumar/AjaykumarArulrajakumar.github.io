@@ -1,10 +1,6 @@
-# Ajaykumar Arulrajakumar · portfolio website
+# Ajaykumar Arulrajakumar | Portfolio
 
-Live at https://ajaykumararulrajakumar.github.io
+Live site: https://ajaykumararulrajakumar.github.io
 
-Static HTML, CSS and JavaScript, no build step. Project code and data notes: https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio
-
-- `index.html`: home page (hero video, about, skills, work, certifications, experience, achievements, contact)
-- `projects/*.html`: one page per project with findings, charts, code and recommendation
-- `assets/hero/`: intro video (replace hero.mp4/hero.webm and poster.jpg to update it)
-- `assets/logos/`: Devicon SVGs (MIT, see LICENSE-devicon)
+This branch (main) holds the built static site that GitHub Pages serves.
+The editable source (Next.js) lives on the `source` branch. See PORTFOLIO-MASTER.md there for how to edit content and rebuild.
