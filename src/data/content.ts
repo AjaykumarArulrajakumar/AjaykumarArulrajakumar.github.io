@@ -777,7 +777,7 @@ const allProjects = [
    "Connect Razorpay payment links per lead and verify the webhook signature, then report preview-to-purchase by challenge type."
   ],
   "caveat": "Keyword rules can't read negation (\"focus isn't my problem\") or typos. The generative AI is in the research and copy stages; the routing itself is rule-based so every decision can be explained.",
-  "repo": "https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio"
+  "repo": "https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio/tree/main/05-n8n-sales-funnel"
  },
  {
   "slug": "ai-rca-assistant",
@@ -857,7 +857,7 @@ const allProjects = [
    "Connect the email step and a free Gemini key so the report lands in the team inbox every Monday at 8."
   ],
   "caveat": "The Gemini step is built and wired, but I tested it without an API key, so every note in this run came from the rule-based fallback. The causes and numbers come from SQL and code, not from the AI, so they can be checked. 4 flagged weeks only had broad causes (more orders, higher order value).",
-  "repo": "https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio"
+  "repo": "https://github.com/AjaykumarArulrajakumar/data-analyst-portfolio/tree/main/04-ai-rca-assistant"
  },
  {
   "slug": "payments-churn",

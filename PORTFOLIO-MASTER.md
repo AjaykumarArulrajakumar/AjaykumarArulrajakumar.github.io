@@ -10,7 +10,7 @@ Last updated: 16 Dec 2026, when the 3D site went live.
 | Live site | https://ajaykumararulrajakumar.github.io |
 | Built site (served by GitHub Pages) | repo `AjaykumarArulrajakumar/AjaykumarArulrajakumar.github.io`, branch `main` (root) |
 | Editable source (Next.js) | same repo, branch `source` (also zipped at `portfolio-site/3d-preview/portfolio-3d-source.zip` in project files) |
-| Project code and notebooks | repo `AjaykumarArulrajakumar/data-analyst-portfolio` |
+| Project code and notebooks | repo `AjaykumarArulrajakumar/data-analyst-portfolio` (01 ShopNest, 02 review triage, 03 case studies, 04 AI RCA, 05 n8n sales funnel) |
 | Preview link (review before going live) | https://claude.ai/artifact/52dfZG7SYwmq6RBZ1hCRAP |
 | Resume (Word and PDF) | project files `resume/Ajaykumar_Arulrajakumar_Data_Analyst_Resume.docx` and `.pdf`; site copy at `public/resume.pdf` |
 | LinkedIn copy | project files `linkedin/linkedin-final-profile.md` (paste into LinkedIn by hand) |
